@@ -1,0 +1,14 @@
+<template>
+    <lightning-card  title={name}>
+            <!-- <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSXsSXv1LflEWlQM7cjwU8R3DBy5NlmL6ma9L6bUAwPKV9jnvxKRwZQAkJuYqIz1ca0FRTU4UQjBQlYwVfP898Z46xv8x4gXpwUTdWWRI42ZctiWXxMpKchSA" alt="Phone" style="width:200px;height:300px;"> -->
+             <img src={imageUrl} alt="Phone" style="width:200px;height:300px;">
+            <p class="slds-p-horizontal_small">Description : {description}</p>
+            
+            <p class="slds-p-horizontal_small">Price : {price}</p>
+            <p class="slds-p-horizontal_small">Stock : {stock}</p>
+            <p class="slds-p-horizontal_small">Rating : {rating}</p>
+            <div slot="footer">
+                <lightning-button label="View Details" onclick={handleModal}></lightning-button>
+            </div>
+        </lightning-card>
+</template>

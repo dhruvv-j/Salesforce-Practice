@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Star Automobiles">
+
+        <!-- Stage Tabs -->
+        <div class="stage-tabs">
+            <template for:each={computedStages} for:item="stage">
+                <div key={stage.name} class={stage.className} data-stage={stage.name} onclick={handleStageClick}>
+                    {stage.name}
+                </div>
+            </template>
+        </div>
+
+        <!-- Stage Blocks -->
+        <template for:each={processedStageData} for:item="item">
+            <div key={item.stage} class="stage-block">
+
+                <div class="header" onclick={toggleSection} data-stage={item.stage}>
+                    {item.stage}
+                    <span>{item.icon}</span>
+                </div>
+
+                <!-- Table -->
+                <template if:true={item.isOpen}>
+                    <table>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>Amount</th>
+                        </tr>
+
+                        <template for:each={item.records} for:item="rec">
+                            <tr key={rec.Id} onmouseover={showIcons} onmouseout={hideIcons}>
+
+                                <td>{rec.Id}</td>
+
+                                <td>
+                                    <a href="javascript:void(0)" data-id={rec.Id} onclick={navigateToRecord}>
+                                        {rec.Name}
+                                    </a>
+                                </td>
+
+                                <td>{rec.Amount}</td>
+
+                                <td class="icons">
+                                    <lightning-button-icon icon-name="utility:edit" onclick={editRecord}
+                                        data-id={rec.Id}>
+                                    </lightning-button-icon>
+
+                                    <lightning-button-icon icon-name="utility:delete" onclick={deleteRecord}
+                                        data-id={rec.Id}>
+                                    </lightning-button-icon>
+                                </td>
+                            </tr>
+                        </template>
+                    </table>
+                </template>
+
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

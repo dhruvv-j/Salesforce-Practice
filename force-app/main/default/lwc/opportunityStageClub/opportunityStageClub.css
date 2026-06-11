@@ -1,0 +1,43 @@
+.stage-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.selected {
+    background: #6aa84f;
+    color: white;
+}
+
+.stage-block {
+    margin-bottom: 10px;
+}
+
+.header {
+    background: #2f4f4f;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+table {
+    width: 100%;
+    background: white;
+}
+
+.icons {
+    visibility: hidden;
+}
+
+tr:hover .icons {
+    visibility: visible;
+}

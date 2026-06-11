@@ -1,0 +1,26 @@
+<template>
+    <div class="kanban-container">
+        <template for:each={stages} for:item="stage">
+            <div key={stage.name}
+                 class="kanban-column"
+                 data-stage={stage.name}
+                 ondrop={handleDrop}
+                 ondragover={allowDrop}>
+
+                <h2>{stage.name}</h2>
+
+                <template for:each={stage.opps} for:item="opp">
+                    <div key={opp.Id}
+                         class="kanban-card"
+                         draggable="true"
+                         data-id={opp.Id}
+                         ondragstart={handleDragStart}>
+                        <p>{opp.Name}</p>
+                        <p>₹ {opp.Amount}</p>
+                    </div>
+                </template>
+
+            </div>
+        </template>
+    </div>
+</template>

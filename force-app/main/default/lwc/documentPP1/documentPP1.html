@@ -1,0 +1,51 @@
+<template>
+    <lightning-card>
+
+
+        <div class="slds-text-align_right">
+            <lightning-button label="New" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+        </div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_12-of-12 slds-p-around_medium">
+                <p class="slds-align_absolute-center">Filters</p>
+            </div>
+            <div class="slds-col slds-size_6-of-12 slds-p-around_medium">
+                <lightning-combobox name="type" label="Type Of Document" value={value} placeholder="Select Property"
+                    options={options} onchange={handleChange} class="type"></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_6-of-12 slds-p-around_medium">
+                <lightning-combobox name="valid" label="Valid" value={valueValid} placeholder="Select Property"
+                    options={optionsValid} onchange={handleChangeValid} class="valid"></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_12-of-12 slds-p-around_medium">
+
+
+
+                <lightning-accordion allow-multiple-sections-open >
+                    <template for:each={data} for:item="menuItem">
+                        <lightning-accordion-section key={menuItem.year} name={menuItem.year} label={menuItem.year}>
+                            <lightning-datatable 
+                            key-field="Id"
+                            data={menuItem.documents}
+                            columns={columns} 
+                            hide-checkbox-column
+                            onrowaction={callRowAction}
+                            show-row-number-column
+                            default-sort-direction={defaultSortDirection}
+                            sorted-direction={sortDirection}
+                            sorted-by={sortBy}
+                            onsort={onHandleSort}>
+                            </lightning-datatable>
+
+                        </lightning-accordion-section>
+                    </template>
+
+
+
+                </lightning-accordion>
+
+            </div>
+        </div>
+
+    </lightning-card>
+</template>

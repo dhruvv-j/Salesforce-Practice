@@ -1,0 +1,51 @@
+<template>
+    <!-- Screen 1: Account Form -->
+    <template if:true={isScreen1}>
+        
+        <lightning-card >
+            <hr>
+            <header>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_11-of-12 slds-p-around_small" style="text-align: center;">
+                    <p style="font-size: large; ">HEAVY DUTY BLENDERS</p>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-p-around_small">
+                    <lightning-button-icon variant="bare" icon-name="utility:cart" onclick={showCart} size="large"  alternative-text="Cart" title="Cart"></lightning-button-icon>
+                </div>
+            </div>
+            </header>
+            
+            <hr>
+            <div class="slds-p-around_medium slds-grid slds-wrap">
+                <template for:each={products} for:item="menuItem">
+                    <!-- <div key={menuItem.id} class=""> -->
+                        <c-shopping-cart-products onproddetail={addToCart} class="slds-col slds-size_4-of-12" key={menuItem.id} name={menuItem.Product2.Name} price={menuItem.UnitPrice} code={menuItem.Product2.ProductCode} image-url={menuItem.Product2.DisplayUrl}>    
+                        </c-shopping-cart-products>
+                    <!-- </div> -->
+                    
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- Screen 2: Display Recently Saved Account in SLDS Grid -->
+    <template if:true={isScreen2}>
+        <lightning-card title="Shopping Cart">
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-wrap">
+                    <lightning-card >
+                        <template for:each={productInCart} for:item="menuItem">
+                            <c-cart-page-product-card onremoveprod={removeProd} class="slds-col slds-size_12-of-12" key={menuItem.id} name={menuItem.name} price={menuItem.price} code={menuItem.code} image-url={menuItem.imageUrl}></c-cart-page-product-card>
+                        </template>
+                        
+                    </lightning-card>
+
+                    <!-- Show only the recently inserted account -->
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_small">
+                        <lightning-button-icon variant="bare" icon-name="action:back" onclick={showCart} size="large"  alternative-text="Cart" title="Cart"></lightning-button-icon>
+                    </div>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+</template>

@@ -1,0 +1,31 @@
+<template>
+    
+    <div class="slds-p-around_medium lgc-bg">
+            <lightning-input type="text" class="searchTerm" label="Enter Opportunity Name or Status to Search"></lightning-input>
+            <lightning-button label="Search" onclick={handleClick} variant="brand"></lightning-button>
+            <lightning-combobox
+            name="stage"
+            label="Stage"
+            value={value}
+            placeholder="Select Stage"
+            options={options}
+            onchange={handleChange}
+             ></lightning-combobox>
+    </div>
+
+    <div style="height: 300px;">
+        <lightning-datatable
+                key-field="Id"
+                data={data}
+                show-row-number-column
+                row-number-offset={rowOffset}
+                suppress-bottom-bar
+                draft-values={draftValues}
+                columns={columns}
+                onrowselection={selected}
+                selected-rows={selectedOpps}>
+
+                
+        </lightning-datatable>
+    </div>
+</template>

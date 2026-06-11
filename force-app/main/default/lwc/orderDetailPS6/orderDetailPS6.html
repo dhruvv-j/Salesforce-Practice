@@ -1,0 +1,18 @@
+<template>
+    <template if:false={data.ordered}>
+        <lightning-card title="Order Status Dashboard" icon-name="custom:custom15">
+            No Orders Yet
+        </lightning-card>
+    </template>
+
+
+    <template if:true={data.ordered}>
+        <lightning-card title="Order Status Dashboard" icon-name="custom:custom15">
+            Order Id: {data.orderId} <br>
+            Customer Name: {data.name} <br>
+            Item: {data.item} <br>
+            Quantity: {data.quantity} <br>
+            Status: {data.status}
+        </lightning-card>
+    </template>
+</template>

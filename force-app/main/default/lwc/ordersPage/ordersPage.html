@@ -1,0 +1,74 @@
+<template>
+    <!-- Screen 1: Orders Screen -->
+    <template if:true={isScreen1}>
+        
+        <lightning-card >
+            
+            <header>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_3-of-12 slds-p-around_small" >
+                    <lightning-input type="date" label="Start Date" class="startdate" placeholder="Select Date"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                    <lightning-input type="date" label="End Date" class="enddate" placeholder="Select Date"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                    <lightning-input type="text" label="Order ID" class="orderid" placeholder="Order ID"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                    <lightning-button variant="Brand" label="Search" title="Search for Order" onclick={handleSearch} class="slds-m-left_x-small"></lightning-button>
+                    <lightning-button label="Clear" title="Clear Inputs" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+                </div>
+            </div>
+            </header>
+            
+            <hr>
+
+            <lightning-button label="Switch" title="Non-primary action" onclick={showSummary} class="slds-m-left_x-small"></lightning-button>
+            <div class="slds-p-around_medium" style="height:200px">
+                <lightning-datatable key-field="Id"
+                    data={orders}
+                    columns={columns}
+                    enable-infinite-loading
+                    onloadmore={loadMoreData}
+                    hide-checkbox-column="true"
+                    show-row-number-column="true"
+                    onrowaction={handleRowLevelAct}>
+            </lightning-datatable>  
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- Screen 2: Display Clicked Order Summary -->
+    <template if:true={isScreen2}>
+        <lightning-card title="Saved Account">
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_12-of-12 slds-p-around_small">
+                        <lightning-card title="Order Summary">
+                            <p>Order Name: {orderDetail.name}</p>
+                            <p>Order Date: {orderDetail.date}</p>
+                            <p>Order Status: {orderDetail.status}</p>
+                            <p>Order Amount: {orderDetail.amount}</p>
+                        </lightning-card>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12 slds-p-around_small">
+                        <lightning-card title="Order Line Items">
+                            <lightning-datatable key-field="Id"
+                                    data={items}
+                                    columns={orderItemColumn}
+                                    hide-checkbox-column="true"
+                                    show-row-number-column="true"
+                                    >
+                            </lightning-datatable>
+                        </lightning-card>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_small">
+                        <lightning-button-icon variant="bare" icon-name="action:back" onclick={showSummary} size="large"  alternative-text="Back" title="Back"></lightning-button-icon>
+                    </div>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+</template>

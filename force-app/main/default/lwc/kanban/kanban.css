@@ -1,0 +1,19 @@
+.kanban-container {
+    display: flex;
+    gap: 16px;
+}
+
+.kanban-column {
+    width: 250px;
+    background: #f4f6f9;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.kanban-card {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: grab;
+}

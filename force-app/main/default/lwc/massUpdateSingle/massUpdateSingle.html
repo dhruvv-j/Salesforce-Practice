@@ -1,0 +1,57 @@
+<template>
+    <lightning-card title="Contacts Mass Update">
+
+        <!-- Data Table -->
+        <lightning-datatable
+            key-field="Id"
+            data={data}
+            columns={columns}
+            onrowselection={handleSelection}>
+        </lightning-datatable>
+
+        <!-- Button -->
+        <div class="slds-m-top_medium">
+            <lightning-button 
+                label="Mass Update"
+                variant="brand"
+                onclick={togglePanel}>
+            </lightning-button>
+        </div>
+
+        <!-- Mass Update Panel -->
+        <template if:true={showPanel}>
+            <div class="slds-box slds-m-top_medium">
+
+                <lightning-combobox
+                    label="Select Field"
+                    value={selectedField}
+                    options={fieldOptions}
+                    onchange={handleFieldChange}>
+                </lightning-combobox>
+
+                <lightning-input
+                    class="slds-m-top_small"
+                    label="Enter Value"
+                    value={fieldValue}
+                    onchange={handleValueChange}>
+                </lightning-input>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button 
+                        label="Update"
+                        variant="brand"
+                        onclick={handleUpdate}>
+                    </lightning-button>
+
+                    <lightning-button 
+                        label="Cancel"
+                        class="slds-m-left_small"
+                        onclick={togglePanel}>
+                    </lightning-button>
+                </div>
+
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title={objectName}>
+        <lightning-button label="New" slot="actions"></lightning-button>
+        <p class="slds-p-horizontal_small">Name = {fieldMapParent.Name} Id = {fieldMapParent.Id} </p>
+        <lightning-button slot="footer" variant="base" label="Expand All" title="Looks like a link"
+            onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+
+    </lightning-card>
+
+    <lightning-card>
+        <lightning-accordion allow-multiple-sections-open active-section-name={activeSections} onsectiontoggle={handleSectionToggle}>
+            <div class="slds-grid  slds-wrap">
+                <template for:each={relatedObjects} for:item="menuItem">
+                    <div class="slds-col slds-size_4-of-12 slds-p-around_small" key={menuItem}>
+                        <lightning-accordion-section name={menuItem} label={menuItem}>
+                            <lightning-card title={menuItem}>
+                                <lightning-button label="New" slot="actions"></lightning-button>
+                                <template for:each={recordsOfRelatedObject.menuItem} for:item="rec">
+                                    <lightning-card title={rec.Name} key={rec.Id}>
+                                        <p class="slds-p-horizontal_small">Name = {rec.Name}</p><br>
+                                        <p class="slds-p-horizontal_small">Id = {rec.Id}</p>
+                                        <lightning-button label="Edit" slot="actions"></lightning-button>
+                                        <lightning-button label="Copy Link" slot="actions"></lightning-button>
+                                        <lightning-button slot="footer" variant="base" label="View All" title="Looks like a link" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+
+                                    </lightning-card>
+                                </template>
+
+                            </lightning-card>
+                        </lightning-accordion-section>
+                    </div>
+                </template>
+            </div>
+        </lightning-accordion>
+    </lightning-card>
+
+
+
+
+</template>

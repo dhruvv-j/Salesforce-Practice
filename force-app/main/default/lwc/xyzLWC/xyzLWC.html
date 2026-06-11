@@ -1,0 +1,37 @@
+<template>
+    <div class="slds-grid">
+        <div class="slds-col slds-size_8-of-12 slds-p-around_medium">
+            <lightning-tabset>
+        <template for:each={dataforTab} for:item="menuItem">
+            <lightning-tab onactive={handleClick} label={menuItem} key={menuItem}>
+                <lightning-datatable
+                    key-field="Id"
+                    columns={columns}
+                    hide-checkbox-column
+                    data={paginatedData}
+                    default-sort-direction={defaultSortDirection}
+                    sorted-direction={sortDirection}
+                    sorted-by={sortBy}
+                    onsort={onHandleSort}
+                    draft-values={draftValues}
+                    onsave={handleSave}>
+                </lightning-datatable>
+                <div class="slds-align_absolute-center slds-m-top_medium">
+                    <lightning-button label="Previous" onclick={handlePrevious} disabled={isPreviousDisabled}></lightning-button>
+                    <span class="slds-m-horizontal_medium">Page {currentPage} of {totalPages}</span>
+                    <lightning-button label="Next" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+                </div>
+            </lightning-tab>
+        </template>
+
+
+    </lightning-tabset>
+        </div>
+        <div class="slds-col slds-size_4-of-12 slds-p-around_medium">
+            <lightning-button  onclick={handleRefresh} class="slds-m-left_x-small" icon-name="utility:refresh"></lightning-button>
+            <lightning-button  label="Add" onclick={handleAdd} class="slds-m-left_x-small" ></lightning-button>
+
+        </div>
+    </div>
+    
+</template>

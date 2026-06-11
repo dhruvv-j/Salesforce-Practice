@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Real-Time Order Dashboard" icon-name="standard:orders">
+        
+        <div class="slds-p-around_medium">
+
+            <lightning-datatable
+                key-field="id"
+                data={orders}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+
+        </div>
+
+    </lightning-card>
+</template>

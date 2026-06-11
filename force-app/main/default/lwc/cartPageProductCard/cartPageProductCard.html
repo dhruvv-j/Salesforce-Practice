@@ -1,0 +1,49 @@
+<template>
+    <lightning-card >
+      <div class="slds-grid  slds-wrap" >
+        <div class="slds-col slds-size_2-of-12 slds-p-around_small" >
+            <img src={imageUrl} alt="Photo" style="width:50px;height:50px;">
+        </div>
+        <div class="slds-col slds-size_2-of-12 slds-p-around_small" >
+            <p class="slds-p-horizontal_small">{code}</p>
+            <p class="slds-p-horizontal_small">{name}</p>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-p-around_small" >
+            <lightning-card >
+                <div class="slds-p-around_medium lgc-bg" >
+                    <lightning-layout>
+                        <lightning-layout-item padding="around-small">
+                            <lightning-button-icon icon-name="utility:add"  alternative-text="increment" title="increment" onclick={increment} variant='brand'></lightning-button-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small">
+                            <lightning-input type="text" class="quant" value={quantity} variant="label-hidden"></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small">
+                            <lightning-button-icon icon-name="utility:dash"  alternative-text="decrement" title="decrement" onclick={decrement}  variant='brand'></lightning-button-icon>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </lightning-card>
+        </div>
+        <div class="slds-col slds-size_1-of-12 slds-p-around_small" >
+            <p class="slds-p-horizontal_small">{price}</p>
+        </div>
+        <div class="slds-col slds-size_1-of-12 slds-p-around_small" >
+            <lightning-button-icon 
+              icon-class=""
+              icon-name="utility:close"
+              alternative-text="close"
+              class=""
+              name=""
+              size="large"
+              title=""
+              tooltip=""
+              type="button"
+              value=""
+              variant="bare"
+              onclick={removeProd}
+            ></lightning-button-icon>
+        </div>
+      </div>
+    </lightning-card>
+</template>

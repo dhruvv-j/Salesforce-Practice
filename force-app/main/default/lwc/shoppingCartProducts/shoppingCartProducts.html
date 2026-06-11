@@ -1,0 +1,16 @@
+<template>
+    <lightning-card>
+        <img src={imageUrl} alt="Photo" style="width:200px;height:300px;">
+        <div style="text-align: center; font-weight: bold">
+            <p class="slds-p-horizontal_small">{code}</p>
+            <br>
+            <p class="slds-p-horizontal_small">{name}</p>
+            <br> <br> <br>
+            <p class="slds-p-horizontal_small">{price}</p>
+        </div>
+
+        <div slot="footer">
+            <lightning-button variant="brand" label="ADD TO CART" data-abc={name} value={code} onclick={addToCart}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,18 @@
+<template>
+    
+    <lightning-card title="Order Placement Component" icon-name="custom:custom14">
+        <lightning-input type="text" class="name" label="Customer Name" placeholder="Enter Customer Name"
+            required=""></lightning-input>
+        <lightning-combobox name="stage" label="Select Item" value={value} placeholder="Select an Option"
+            options={options} class="item" required></lightning-combobox>
+        <lightning-input type="text" class="quantity" label="Order Quantity" placeholder="Enter Quantity"
+            required=""></lightning-input>
+        <lightning-button slot="footer" label="Place Order" onclick={handleClick} class="slds-m-left_x-small"
+            variant="brand"></lightning-button>
+
+
+    </lightning-card>
+
+
+
+</template>

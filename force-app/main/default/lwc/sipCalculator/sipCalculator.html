@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Investment Calculator">
+
+        <!-- Toggle -->
+        <div class="slds-p-around_medium">
+            <lightning-button-group>
+                <lightning-button label="Lumpsum" onclick={setLumpsum}></lightning-button>
+                <lightning-button label="SIP" onclick={setSip}></lightning-button>
+            </lightning-button-group>
+        </div>
+
+        <!-- Sliders -->
+        <div class="slds-p-around_medium">
+
+            <p>Investment Amount: ₹{amount}</p>
+            <lightning-slider min="500" max="1000000" step="500"
+                value={amount} onchange={handleAmountChange}></lightning-slider>
+
+            <p>Expected Return (%): {rate}</p>
+            <lightning-slider min="1" max="30" step="0.1"
+                value={rate} onchange={handleRateChange}></lightning-slider>
+
+            <p>Time Period (Years): {years}</p>
+            <lightning-slider min="1" max="40"
+                value={years} onchange={handleYearChange}></lightning-slider>
+
+        </div>
+
+        <!-- Results -->
+        <div class="slds-p-around_medium">
+            <p><b>Invested Amount:</b> ₹{investedAmount}</p>
+            <p><b>Estimated Returns:</b> ₹{returns}</p>
+            <p><b>Total Value:</b> ₹{totalValue}</p>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+            <canvas class="chart"></canvas>
+        </div>
+
+        <!-- Save Button -->
+        <div class="slds-p-around_medium">
+            <lightning-button variant="brand" label="Save"
+                onclick={saveRecord}></lightning-button>
+        </div>
+
+    </lightning-card>
+</template>

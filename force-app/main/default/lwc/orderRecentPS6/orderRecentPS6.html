@@ -1,0 +1,21 @@
+<template>
+    
+    <template if:false={data.ordered}>
+        <lightning-card title="Order Summary" icon-name="custom:custom15">
+            TOTAL ORDERS: {size} <br>
+            No Orders Yet
+        </lightning-card>
+    </template>
+
+
+
+    <template if:true={data.ordered}>
+        <lightning-card title="Order Status Dashboard" icon-name="custom:custom15">
+            TOTAL ORDERS: {size} <br>
+            <div >
+                <lightning-datatable key-field="orderId" data={listOfData} hide-checkbox-column columns={columns}>
+                </lightning-datatable>
+            </div>
+        </lightning-card>
+    </template>
+</template>

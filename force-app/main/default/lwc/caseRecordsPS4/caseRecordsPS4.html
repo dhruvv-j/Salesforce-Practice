@@ -1,0 +1,22 @@
+<template>
+    <div style="height: 300px;">
+        <lightning-datatable
+                key-field="Id"
+                data={data}
+                columns={columns}
+                show-row-number-column
+                onrowselection={selected}
+                max-row-selection="1"
+                >
+        </lightning-datatable>
+    </div>
+    <lightning-card  title="Summary">
+            
+            <p class="slds-p-horizontal_small">
+                <template for:each={summary} for:item="menuItem">
+                  <p key={menuItem.id}>{menuItem.Status} = {menuItem.expr0}</p>
+                </template>
+            </p>
+            
+        </lightning-card>
+</template>

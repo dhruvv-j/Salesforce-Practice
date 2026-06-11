@@ -1,0 +1,34 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="category" label="Category" class="category" value={valueCategory} placeholder="Select Catgory"
+                    options={optionCategory}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="price" class="price" label="Sort By Price" value={valuePrice}
+                    placeholder="Select Filter for Price" options={optionPrice}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="rating" class="rating" label="Sort By Rating" value={valueRating}
+                    placeholder="Select Filter for Rating" options={optionRating}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-button label="Apply Filter" onclick={handleClick}
+                    class="slds-m-left_x-small"></lightning-button>
+            </div>
+        </div>
+
+        <div class="slds-col slds-size_12-of-12">Explore Products</div>
+
+        <!-- Selected Category: {selectedCategory}
+        Selected Price: {selectedPrice}
+        Selected Rating: {selectedRating} -->
+        <template for:each={productsToShow} for:item="menuItem">
+            <c-ecom-prod-card-p-s2 class="slds-col slds-size_4-of-12" key={menuItem.id} name={menuItem.name} price={menuItem.price} stock={menuItem.stockStatus} rating={menuItem.rating} description={menuItem.description}>
+            </c-ecom-prod-card-p-s2>
+        </template>
+
+
+    </div>
+</template>

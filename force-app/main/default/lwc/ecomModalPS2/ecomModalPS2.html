@@ -1,0 +1,23 @@
+<template>
+    <lightning-modal-header label={name}></lightning-modal-header>
+    <lightning-modal-body>
+        <p>Description: {description}</p>
+        <p>Price: ${price}</p>
+        <p>Stock: {stock}</p>
+        <p>Rating: {rating}</p>
+    </lightning-modal-body>
+    <lightning-modal-footer >
+        <div class="slds-align_absolute-center">
+        <lightning-button
+                
+                label="Cancel"
+                data-value="Cancel"
+                class="slds-button"
+                variant="Neutral"
+                onclick={handleOptionClick}
+                
+            ></lightning-button>
+            
+            </div>
+    </lightning-modal-footer>
+</template>

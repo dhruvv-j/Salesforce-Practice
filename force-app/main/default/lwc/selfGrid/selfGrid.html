@@ -1,0 +1,13 @@
+<template>
+    <lightning-tree-grid
+        key-field="id"
+        data={paginatedData}
+        columns={columns}
+        onrowaction={handleRowAction}>
+    </lightning-tree-grid>
+    <div class="slds-align_absolute-center slds-m-top_medium">
+            <lightning-button label="Previous" onclick={handlePrevious} disabled={isPreviousDisabled}></lightning-button>
+            <span class="slds-m-horizontal_medium">Page {currentPage} of {totalPages}</span>
+            <lightning-button label="Next" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+    </div>
+</template>

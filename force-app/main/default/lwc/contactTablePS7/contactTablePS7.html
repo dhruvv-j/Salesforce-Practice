@@ -1,0 +1,128 @@
+<template>
+
+    <!-- Buttons -->
+    <div class="slds-m-bottom_medium">
+        <lightning-button label="New Contact" onclick={handleNew}></lightning-button>
+        <lightning-button label="Recent Contacts" onclick={handleRecent} class="slds-m-left_small"></lightning-button>
+    </div>
+
+    <!-- Data Table -->
+    <div style="height: 400px;">
+        <lightning-datatable
+            key-field="Id"
+            data={data}
+            columns={columns}
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+    </div>
+
+    <!-- VIEW MODAL -->
+    <template if:true={showViewModal}>
+        <section class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">View Contact</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-view-form
+                        record-id={recordId}
+                        object-api-name="Contact">
+
+                        <div class="slds-grid slds-wrap">
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-output-field field-name="Name"></lightning-output-field>
+                                <lightning-output-field field-name="Email"></lightning-output-field>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-output-field field-name="LeadSource"></lightning-output-field>
+                                <lightning-output-field field-name="AccountId"></lightning-output-field>
+                            </div>
+
+                        </div>
+                    </lightning-record-view-form>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={closeModal}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- EDIT MODAL -->
+    <template if:true={showEditModal}>
+        <section class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Edit Contact</h2>
+                </header>
+
+                <lightning-record-edit-form
+                    record-id={recordId}
+                    object-api-name="Contact"
+                    onsuccess={handleSuccess}
+                    onerror={handleError}>
+
+                    <div class="slds-p-around_medium slds-grid slds-wrap">
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Email"></lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="LeadSource"></lightning-input-field>
+                            <lightning-input-field field-name="AccountId"></lightning-input-field>
+                        </div>
+
+                    </div>
+
+                    <footer class="slds-modal__footer">
+                        <lightning-button type="submit" label="Save" variant="brand"></lightning-button>
+                        <lightning-button label="Cancel" onclick={closeModal} class="slds-m-left_small"></lightning-button>
+                    </footer>
+
+                </lightning-record-edit-form>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- ACCOUNT MODAL -->
+    <template if:true={showAccountModal}>
+        <section class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Account Details</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-view-form
+                        record-id={accountId}
+                        object-api-name="Account">
+
+                        <lightning-output-field field-name="Name"></lightning-output-field>
+                        <lightning-output-field field-name="Industry"></lightning-output-field>
+
+                    </lightning-record-view-form>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={closeModal}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

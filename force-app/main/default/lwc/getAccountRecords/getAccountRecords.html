@@ -1,0 +1,7 @@
+<template>
+    <lightning-input type="text" class="search" onchange={handleClick} label="Enter Name Of Accounts"></lightning-input>
+    <!-- <lightning-button label="Get Records" onclick={handleClick} class="slds-m-left_x-small"></lightning-button> -->
+    <template for:each={accRecords} for:item="arr">
+        <p key={arr}>{arr.Name}</p>
+    </template>
+</template>

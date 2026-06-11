@@ -1,0 +1,20 @@
+<template>
+    Parent Hu Ladle
+    <lightning-button label="Neutral"  onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+
+    <template for:each={arr} for:item="item">
+        <p key={item}>{item}</p>
+    </template>
+
+    <template for:each={arrAcc} for:item="item">
+        <p key={item}>{item.Name}-{item.NumberOfEmployees}</p>
+    </template>
+
+    <template lwc:if={flag}>
+        <c-lifecycle-lwc-two></c-lifecycle-lwc-two>
+    </template>
+    <template lwc:else>
+        Component Not Loaded
+    </template>
+    
+</template>
